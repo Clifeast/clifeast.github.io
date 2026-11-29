@@ -1,8 +1,18 @@
 [
   {
+    "title": "AI时代，TCS的未来去何方？",
+    "date": "2026年11月28日",
+    "publishedAt": "2026-11-28",
+    "category": "技术",
+    "link": "/articles/tcs-future.html",
+    "subtitle": "——图灵三校论坛小结",
+    "description": "本文没有使用 AI 辅助创作"
+  },
+  {
     "title": "东北行记",
     "date": "2024年10月8日",
     "publishedAt": "2024-10-08",
+    "category": "随笔",
     "link": "/articles/dongbei.html",
     "description": "2024年十一假期游沈阳、长春、通化后作。"
   },
@@ -10,18 +20,21 @@
     "title": "我在北京的一户人家里吃了一顿晚饭",
     "date": "2024年3月1日",
     "publishedAt": "2024-03-01",
+    "category": "随笔",
     "link": "/articles/hotpot.html"
   },
   {
     "title": "又到高考",
     "date": "2023年6月7日",
     "publishedAt": "2023-06-07",
+    "category": "随笔",
     "link": "/articles/gaokao.html"
   },
   {
     "title": "年轮",
     "date": "2023年2月22日",
     "publishedAt": "2023-02-22",
+    "category": "随笔",
     "link": "/articles/nianlun.html",
     "description": "为曲靖一中110周年校庆作。"
   },
@@ -29,6 +42,7 @@
     "title": "寻找青菜",
     "date": "2019年10月",
     "publishedAt": "2019-10-01",
+    "category": "随笔",
     "link": "/articles/qingcai.html",
     "description": "朝花夕拾"
   }

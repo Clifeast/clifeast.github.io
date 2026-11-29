@@ -47,7 +47,20 @@
     container.append(card);
   }
 
+  function getCategory(article) {
+    return article.category || "随笔";
+  }
+
+  function createCategoryTag(category) {
+    const isTech = category === "技术";
+    const tagClass = isTech
+      ? "article-tag article-tag--tech"
+      : "article-tag article-tag--essay";
+    return createElement("span", tagClass, category);
+  }
+
   function createLatestCard(post) {
+    const category = getCategory(post);
     const card = createElement("article", "card post-card");
     const meta = createElement("div", "post-card__meta");
     const title = createElement("h3", "post-card__title", post.title);
@@ -56,7 +69,7 @@
 
     link.href = post.link;
 
-    meta.append(createElement("span", "post-card__date", post.date));
+    meta.append(createCategoryTag(category), createElement("span", "post-card__date", post.date));
     card.append(meta, title);
 
     if (post.description) {
@@ -69,15 +82,21 @@
   }
 
   function createArticleCard(article) {
-    const card = createElement("article", "card article-card");
+    const category = getCategory(article);
+    const isTech = category === "技术";
+    const card = createElement("article", isTech ? "card article-card article-card--tech" : "card article-card");
     const header = createElement("div", "article-card__header");
+    const metaGroup = createElement("div", "article-card__meta-group");
     const actions = createElement("div", "article-card__actions");
     const link = createElement("a", "article-read-btn", "阅读全文 →");
 
+    card.dataset.category = category;
     link.href = article.link;
 
     header.append(createElement("h2", "article-card__title", article.title));
-    header.append(createElement("span", "article-card__meta", article.date));
+    metaGroup.append(createCategoryTag(category));
+    metaGroup.append(createElement("span", "article-card__meta", article.date));
+    header.append(metaGroup);
     actions.append(link);
 
     card.append(header);
@@ -123,7 +142,7 @@
     clear(container);
 
     if (articles.length === 0) {
-      renderListMessage(container, "暂时没有文章", "可以稍后再来，或回到首页看看最近的动态。");
+      renderListMessage(container, "暂时没有文章", "当前标签下暂无内容，可以切换其他标签查看。");
       return;
     }
 
@@ -132,9 +151,86 @@
     });
   }
 
+  function buildCategories(articles) {
+    const preferredOrder = ["随笔", "技术"];
+    const counts = new Map();
+
+    articles.forEach((article) => {
+      const category = getCategory(article);
+      counts.set(category, (counts.get(category) || 0) + 1);
+    });
+
+    const ordered = preferredOrder.filter((name) => counts.has(name));
+    counts.forEach((_, name) => {
+      if (!ordered.includes(name)) {
+        ordered.push(name);
+      }
+    });
+
+    return [
+      { label: "全部", value: "all", count: articles.length },
+      ...ordered.map((name) => ({ label: name, value: name, count: counts.get(name) || 0 })),
+    ];
+  }
+
+  function initListFilters(listContainer, filterContainer, articles) {
+    if (!filterContainer) {
+      renderList(listContainer, articles);
+      return;
+    }
+
+    const categories = buildCategories(articles);
+    const params = new URLSearchParams(window.location.search);
+    const requestedCategory = params.get("category");
+    let activeCategory = categories.some((item) => item.value === requestedCategory)
+      ? requestedCategory
+      : "all";
+
+    function applyFilter(categoryValue) {
+      activeCategory = categoryValue;
+      const filtered =
+        categoryValue === "all"
+          ? articles
+          : articles.filter((article) => getCategory(article) === categoryValue);
+
+      renderList(listContainer, filtered);
+
+      filterContainer.querySelectorAll(".filter-tab").forEach((button) => {
+        const isActive = button.dataset.category === categoryValue;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    clear(filterContainer);
+
+    categories.forEach((item) => {
+      const button = createElement(
+        "button",
+        item.value === "技术" ? "filter-tab filter-tab--tech" : "filter-tab",
+      );
+      button.type = "button";
+      button.dataset.category = item.value;
+      button.setAttribute("aria-pressed", String(item.value === activeCategory));
+
+      const label = createElement("span", "filter-tab__label", item.label);
+      const count = createElement("span", "filter-tab__count", String(item.count));
+      button.append(label, count);
+
+      button.addEventListener("click", () => {
+        applyFilter(item.value);
+      });
+
+      filterContainer.append(button);
+    });
+
+    applyFilter(activeCategory);
+  }
+
   async function initArticles() {
     const latestContainer = document.querySelector('[data-articles-view="latest"]');
     const listContainer = document.querySelector('[data-articles-view="list"]');
+    const filterContainer = document.getElementById("article-filters");
 
     if (!latestContainer && !listContainer) {
       return;
@@ -148,7 +244,7 @@
       }
 
       if (listContainer) {
-        renderList(listContainer, articles);
+        initListFilters(listContainer, filterContainer, articles);
       }
     } catch (error) {
       console.error("加载文章失败：", error);

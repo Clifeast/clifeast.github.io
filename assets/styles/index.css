@@ -427,6 +427,63 @@ html[data-theme="dark"] .contact-item:focus-visible .contact-item__arrow {
 }
 
 /* ==========================================================================
+   Homepage Desktop Single-Screen Layout (No Vertical Scroll on Desktop)
+   ========================================================================== */
+@media (min-width: 769px) {
+  .home-page {
+    min-height: 100vh;
+  }
+
+  .home-page .site-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .home-page .hero-section {
+    padding: clamp(18px, 3vh, 38px) 0 clamp(16px, 2.4vh, 28px);
+  }
+
+  .home-page .hero-grid {
+    gap: 40px;
+  }
+
+  .home-page .hero-title {
+    margin-bottom: 14px;
+  }
+
+  .home-page .bio-prose p {
+    margin-bottom: 10px;
+  }
+
+  .home-page .hero-actions {
+    margin-top: 20px;
+  }
+
+  .home-page .content-section {
+    padding: clamp(14px, 2.2vh, 24px) 0 clamp(18px, 2.6vh, 28px);
+  }
+
+  .home-page .section-header {
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .home-page .contact-intro {
+    margin-bottom: 14px;
+  }
+
+  .home-page .contact-item {
+    padding: 15px 18px;
+  }
+
+  .home-page .site-footer {
+    margin-top: 0;
+    padding: 16px 0 20px;
+  }
+}
+
+/* ==========================================================================
    Responsive Design
    ========================================================================== */
 @media (max-width: 768px) {

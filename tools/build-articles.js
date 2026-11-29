@@ -81,8 +81,14 @@ function indent(content, spaces) {
 
 function renderArticlePage(article) {
   const { meta } = article;
+  const category = meta.category || "随笔";
+  const isTech = category === "技术";
+  const pageClasses = isTech ? "page article-page article-page--tech" : "page article-page";
   const description = meta.description || `${meta.title} · 草树之后`;
   const articleMeta = meta.meta || meta.date;
+  const subtitleMarkup = meta.subtitle
+    ? `\n          <p class="article-subtitle">${escapeHTML(meta.subtitle)}</p>`
+    : "";
   const body = indent(addLazyLoading(article.content), 12);
 
   return `<!DOCTYPE html>
@@ -125,7 +131,7 @@ function renderArticlePage(article) {
 </head>
 
 <body>
-  <div class="page article-page">
+  <div class="${pageClasses}" data-category="${escapeHTML(category)}">
     <header class="site-header" data-component="site-header"></header>
 
     <main id="top" class="article-main">
@@ -133,9 +139,9 @@ function renderArticlePage(article) {
         <header class="article-header">
           <div class="eyebrow article-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>草树之后 · 随笔</span>
+            <span>草树之后 · ${escapeHTML(category)}</span>
           </div>
-          <h1 class="article-title">${escapeHTML(meta.title)}</h1>
+          <h1 class="article-title">${escapeHTML(meta.title)}</h1>${subtitleMarkup}
           <p class="article-meta">${escapeHTML(articleMeta)}</p>
         </header>
 
@@ -159,8 +165,13 @@ function renderArticlesData(articles) {
       title: meta.title,
       date: meta.date,
       publishedAt: meta.publishedAt,
+      category: meta.category || "随笔",
       link: `/articles/${meta.slug}.html`,
     };
+
+    if (meta.subtitle) {
+      article.subtitle = meta.subtitle;
+    }
 
     if (meta.description) {
       article.description = meta.description;

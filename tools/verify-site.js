@@ -83,21 +83,49 @@ async function main() {
   });
 
   const home = await visit(page, "home", "/", "home.png");
-  home.latestCards = await page.locator("#latest-posts .post-card").count();
-  home.latestLinks = await page.$$eval("#latest-posts a", (links) =>
-    links.map((link) => ({
-      text: link.textContent.trim(),
-      href: link.href,
-    })),
+  home.navCTA = await page.locator(".nav-cta").innerText();
+  home.hasAbout = (await page.locator("#about").count()) > 0;
+  home.hasLatest = (await page.locator("#latest").count()) > 0;
+  home.hasContact = (await page.locator("#contact").count()) > 0;
+  home.fitsSingleScreen = await page.evaluate(
+    () => document.documentElement.scrollHeight <= window.innerHeight,
   );
+  home.scrollHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  home.viewportHeight = await page.evaluate(() => window.innerHeight);
+
+  await page.setViewportSize({ width: 1280, height: 720 });
+  home.fitsSingleScreen720 = await page.evaluate(
+    () => document.documentElement.scrollHeight <= window.innerHeight,
+  );
+  home.scrollHeight720 = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: 1280, height: 900 });
 
   const articleList = await visit(page, "article list", "/articles/", "articles.png");
   articleList.articleCards = await page.locator(".article-feed .article-card").count();
+  articleList.filterTabs = await page.locator("#article-filters .filter-tab").allInnerTexts();
   articleList.navCTA = await page.locator(".nav-cta").innerText();
+  await page.locator('#article-filters .filter-tab[data-category="技术"]').click();
+  articleList.techCount = await page.locator(".article-feed .article-card").count();
+  await page.locator('#article-filters .filter-tab[data-category="随笔"]').click();
+  articleList.essayCount = await page.locator(".article-feed .article-card").count();
+  await page.locator('#article-filters .filter-tab[data-category="all"]').click();
 
   const digest = await visit(page, "digest", "/digest/", "digest.png");
   digest.sectionCount = await page.locator(".digest-section").count();
   digest.paperCards = await page.locator(".paper-card").count();
+
+  const tcs = await visit(page, "tcs-future", "/articles/tcs-future.html", "tcs-future.png");
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, "tcs-future-full.png"),
+    fullPage: true,
+  });
+  tcs.subtitle = await page.locator(".article-subtitle").innerText();
+  tcs.subtitleAlign = await page.locator(".article-subtitle").evaluate((el) => getComputedStyle(el).textAlign);
+  tcs.bodyFont = await page.locator(".article-body p").first().evaluate((el) => getComputedStyle(el).fontFamily);
+  tcs.noteStyle = await page.locator(".article-note").evaluate((el) => ({
+    fontStyle: getComputedStyle(el).fontStyle,
+    opacity: getComputedStyle(el).opacity,
+  }));
 
   const dongbei = await visit(page, "dongbei", "/articles/dongbei.html", "dongbei.png");
   dongbei.imageCount = await page.locator(".article-body img").count();
@@ -151,7 +179,7 @@ async function main() {
   const result = {
     baseURL: BASE_URL,
     screenshots: SCREENSHOT_DIR,
-    pages: [home, articleList, digest, dongbei, qingcai, mobileDigest],
+    pages: [home, articleList, digest, tcs, dongbei, qingcai, mobileDigest],
     failedResponses,
     consoleIssues,
   };

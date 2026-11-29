@@ -9,10 +9,8 @@ const headerTemplate = `
     </a>
     <div class="site-header__actions">
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="/#about">关于</a>
-        <a class="nav-link" href="/#latest">最新</a>
         <a class="nav-link" href="/#contact">联系</a>
-        <a class="nav-cta" href="/articles/">我的文章</a>
+        <a class="nav-cta" href="/articles/">查看博客</a>
       </nav>
       <button
         type="button"
@@ -49,10 +47,8 @@ const headerTemplate = `
       <button class="site-menu-close" type="button" aria-label="关闭导航菜单">×</button>
     </div>
     <nav class="site-menu-drawer__links">
-      <a href="/#about">关于</a>
-      <a href="/#latest">最新</a>
       <a href="/#contact">联系</a>
-      <a class="site-menu-drawer__cta" href="/articles/">我的文章</a>
+      <a class="site-menu-drawer__cta" href="/articles/">查看博客</a>
     </nav>
   </aside>
 `;
@@ -366,7 +362,7 @@ function applySharedLayout() {
 
   const currentPath = window.location.pathname;
   let ctaHref = '/articles/';
-  let ctaLabel = '我的文章';
+  let ctaLabel = '查看博客';
 
   if (currentPath === '/articles/' || currentPath.endsWith('/articles/index.html')) {
     ctaHref = '/';
@@ -375,7 +371,7 @@ function applySharedLayout() {
 
   const headerHTML = headerTemplate
     .replaceAll('href="/articles/"', `href="${ctaHref}"`)
-    .replaceAll('>我的文章<', `>${ctaLabel}<`);
+    .replaceAll('>查看博客<', `>${ctaLabel}<`);
 
   document.querySelectorAll('[data-component="site-header"]').forEach((element) => {
     element.innerHTML = headerHTML;

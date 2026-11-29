@@ -34,6 +34,68 @@
   line-height: 1.72;
 }
 
+.article-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.filter-tab:hover,
+.filter-tab:focus-visible {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.filter-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .filter-tab.is-active {
+  color: #0e1913;
+}
+
+.filter-tab--tech:hover,
+.filter-tab--tech:focus-visible {
+  border-color: var(--slate-border);
+  color: var(--slate);
+}
+
+.filter-tab--tech.is-active {
+  background: var(--slate);
+  border-color: var(--slate);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .filter-tab--tech.is-active {
+  color: #0d1817;
+}
+
+.filter-tab__count {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
 .article-feed {
   display: grid;
   gap: 14px;
@@ -50,10 +112,14 @@
   transform: translateY(-1px);
 }
 
+.article-card--tech:hover {
+  border-color: var(--slate-border);
+}
+
 .article-card__header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
 }
@@ -66,6 +132,37 @@
   line-height: 1.38;
   letter-spacing: -0.012em;
   color: var(--text);
+}
+
+.article-card__meta-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.article-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+.article-tag--essay {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.article-tag--tech {
+  background: var(--slate-soft);
+  border: 1px solid var(--slate-border);
+  color: var(--slate);
 }
 
 .article-card__meta {
@@ -118,6 +215,7 @@
 
   .article-card__header {
     flex-direction: column;
-    gap: 4px;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
