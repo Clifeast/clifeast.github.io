@@ -57,7 +57,7 @@ const footerTemplate = `
   <div class="footer-inner">
     <p class="footer-copy">© <span data-current-year></span> 赏鹤阳 · 草树之后</p>
     <div class="footer-meta">
-      <span>草树之后 · Beijing</span>
+      <span class="footer-updated">最后更新 <time datetime="2026-12-06">2026年12月6日</time></span>
       <span class="footer-sep" aria-hidden="true">/</span>
       <a href="#top" class="footer-top-link">返回顶部 ↑</a>
     </div>

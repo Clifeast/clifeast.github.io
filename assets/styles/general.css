@@ -648,6 +648,14 @@ html[data-theme="dark"] .btn-primary:focus-visible {
 
 .footer-copy {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-updated {
+  font-variant-numeric: tabular-nums;
 }
 
 .footer-meta {
